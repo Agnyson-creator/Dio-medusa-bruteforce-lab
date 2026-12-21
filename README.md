@@ -1,19 +1,26 @@
-# Simulação de Ataque de Força Bruta com Medusa (Kali Linux)
+# Simulação Educacional de Força Bruta com Medusa (Kali Linux)
 
-Laboratório educacional de Cibersegurança (DIO) focado em entender como serviços expostos reagem a tentativas automatizadas de autenticação e como aplicar controles defensivos.
+Este repositório documenta um laboratório prático de cibersegurança desenvolvido para um desafio da DIO, focado em compreender o funcionamento de ataques de força bruta contra serviços de autenticação e analisar medidas defensivas eficazes.
 
-> **Aviso legal:** Execução restrita a ambientes isolados e autorizados (ex.: máquinas virtuais locais como Metasploitable 2 ou laboratórios dedicados).
+> **Aviso legal:** Todo o conteúdo tem finalidade exclusivamente educacional e deve ser utilizado apenas em ambientes isolados e devidamente autorizados (como máquinas virtuais locais, ex.: Metasploitable 2).
 
-## Contexto e objetivo
-- Mapear o comportamento de um serviço de autenticação sob tentativas repetidas.
+## Objetivo do projeto
+- Entender como serviços expostos reagem a tentativas automatizadas de autenticação.
 - Diferenciar força bruta clássica, *password spraying* e *credential stuffing*.
-- Documentar evidências mínimas e medidas de mitigação (bloqueio, MFA, *rate limiting*).
+- Registrar boas práticas de mitigação e monitoramento de logs.
 
-## Ambiente
-- **Atacante:** Kali Linux (VM isolada)
+## Estrutura do repositório
+- `README.md` — Documentação completa do cenário, comandos sanitizados e recomendações defensivas.
+- `medusa-lab.sh` — Script ilustrativo (*wrapper*) demonstrando a estrutura de execução do Medusa em laboratório.
+- `users.sample.txt` — Lista fictícia de usuários para simulação.
+- `passwords.sample.txt` — Lista fictícia de senhas para simulação.
+
+## Ambiente utilizado
+- **Atacante:** Kali Linux (VM em rede isolada)
 - **Alvo:** Máquina vulnerável de laboratório (ex.: Metasploitable 2 em rede Host-Only/NAT interna)
 - **Ferramenta:** Medusa
 
-## Exemplo de execução (sanitizado)
+## Exemplo de comando (sanitizado)
+
 ```bash
-medusa -h <IP_DO_LABORATORIO> -U users.txt -P passwords.txt -M ssh -t 4
+medusa -h <IP_DO_LABORATORIO> -U users.sample.txt -P passwords.sample.txt -M ssh -t 4
